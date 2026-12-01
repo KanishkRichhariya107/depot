@@ -5,6 +5,9 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :orders, dependent: :destroy
   has_many :line_items, through: :orders
+  has_one :address, dependent: :destroy
+  accepts_nested_attributes_for :address, update_only: true
+  validates :address, presence: true
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   after_destroy :ensure_an_admin_remains

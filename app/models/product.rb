@@ -1,6 +1,6 @@
 class Product < ApplicationRecord
   belongs_to :category
-  has_one_attached :image
+  has_many_attached :image
   has_many :line_items, dependent: :restrict_with_error
   # before_destroy :ensure_not_referenced_by_any_line_item
   has_many :carts, through: :line_items
@@ -46,10 +46,12 @@ class Product < ApplicationRecord
   def acceptable_image
     return unless image.attached?
 
+    errors.add(:image, "cant have mor than 3 attahced images") if image.size() > 3
     acceptable_type = [ "image/gif", "image/jpeg", "image/png" ]
-
-    unless acceptable_type.include?(image.blob.content_type)
-      errors.add(:image, "must be a GIF, JPG or PNG image")
+    image.each do |img|
+      unless acceptable_type.include?(img.blob.content_type)
+        errors.add(:image, "must be a GIF, JPG or PNG image")
+      end
     end
   end
 

@@ -1,5 +1,6 @@
 class UsersController < ApplicationController
   before_action :set_user, only: %i[ show edit update destroy ]
+  layout "myorders", only: %i[ orders line_items ]
 
   # GET /users or /users.json
   def index
@@ -26,10 +27,12 @@ class UsersController < ApplicationController
   # GET /users/new
   def new
     @user = User.new
+    @user.build_address
   end
 
   # GET /users/1/edit
   def edit
+    @user.build_address if @user.address.nil?
   end
 
   # POST /users or /users.json
@@ -81,6 +84,6 @@ end
 
     # Only allow a list of trusted parameters through.
     def user_params
-      params.expect(user: [ :name, :email_address, :password, :password_confirmation ])
+      params.expect(user: [ :name, :email_address, :password, :password_confirmation, address_attributes: [:id, :state, :city, :country, :pincode]])
     end
 end

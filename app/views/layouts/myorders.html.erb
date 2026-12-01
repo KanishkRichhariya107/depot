@@ -1,0 +1,13 @@
+<%# app/views/layouts/myorders.html.erb %>
+<% content_for :myorders_content do %>
+  <section >
+    <h2>My account</h2>
+    <nav >
+      <%= link_to "My orders", { action: :orders }, class: ("active" if action_name == "orders") %>
+      <%= link_to "My line items", { action: :line_items }, class: ("active" if action_name == "line_items") %>
+    </nav>
+    <%= yield %>
+  </section>
+<% end %>
+
+<%= render template: "layouts/application" %>
