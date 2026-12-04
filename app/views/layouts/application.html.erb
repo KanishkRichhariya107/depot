@@ -68,5 +68,12 @@
         <%= content_for(:myorders_content) ? yield(:myorders_content) : yield %>
       </main>
     </section>
+    <footer class="mt-8 py-4 border-t text-sm text-center">
+      <% if @page_hits %>
+        This page has been viewed <%= pluralize(@page_hits, "time") %>
+      <% end %>
+      <p> Your Ip Address is <%= request.remote_ip%> </p>
+    </footer>
+
   </body>
 </html>
