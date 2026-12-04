@@ -47,6 +47,54 @@
       class: "input-field" %>
   </div>
 
+  <fieldset>
+    <legend>Address</legend>
+    <%= form.fields_for :address do |address_form|%>
+      <div>
+        <%= address_form.label :state %>
+        <%= address_form.text_field :state, class: [
+      "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full",
+      {
+        "border-gray-400 focus:outline-blue-600": user.errors[:state].none?,
+        "border-red-400 focus:outline-red-600": user.errors[:state].any?
+      }
+    ]  %>        
+      </div>
+
+      <div>
+        <%= address_form.label :city %>
+        <%= address_form.text_field :city, class: [
+      "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full",
+      {
+        "border-gray-400 focus:outline-blue-600": user.errors[:city].none?,
+        "border-red-400 focus:outline-red-600": user.errors[:city].any?
+      }
+    ]  %>        
+      </div>
+
+      <div>
+        <%= address_form.label :country %>
+        <%= address_form.text_field :country, class: [
+      "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full",
+      {
+        "border-gray-400 focus:outline-blue-600": user.errors[:country].none?,
+        "border-red-400 focus:outline-red-600": user.errors[:country].any?
+      }
+    ]  %>        
+      </div>
+
+      <div>
+        <%= address_form.label :pincode %>
+        <%= address_form.text_field :pincode, class: [
+      "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full",
+      {
+        "border-gray-400 focus:outline-blue-600": user.errors[:pincode].none?,
+        "border-red-400 focus:outline-red-600": user.errors[:pincode].any?
+      }
+    ]  %>        
+      </div>
+    <%end%>
+  </fieldset>
   <div class="inline">
     <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
   </div>

@@ -26,7 +26,7 @@
       <% @products.each do |product| %>
         <tr class="<%= cycle('bg-green-50', 'bg-white') %>">
           <td class="px-2 py-3">
-            <%= image_tag(product.image, class: 'w-40') if product.image.attached? %>
+            <%= image_tag(product.image.first, class: 'w-40') if product.image.attached? %>
           </td>
 
           <td>

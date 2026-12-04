@@ -7,7 +7,23 @@
 
   <h1 class="font-bold text-4xl">Showing product</h1>
 
-  <%= render @product %>
+  <% if @product.image.attached? %>
+    <div class="my-5" data-controller="slider">
+      <% @product.image.each do |img| %>
+        <%= image_tag img, class: "max-w-md w-full h-auto rounded-md", alt: @product.title, data: { slider_target: "slide" } %>
+      <% end %>
+
+      <% if @product.image.size > 1 %>
+        <div class="flex items-center gap-4 mt-2">
+          <%= tag.button "‹", type: "button", class: "px-3 py-1 rounded-md bg-gray-100 hover:bg-gray-50 cursor-pointer", data: { action: "slider#previous" } %>
+          <%= tag.span class: "text-gray-600", data: { slider_target: "counter" } %>
+          <%= tag.button "›", type: "button", class: "px-3 py-1 rounded-md bg-gray-100 hover:bg-gray-50 cursor-pointer", data: { action: "slider#next" } %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render @product, show_image: false %>
 
   <%= link_to "Edit this product", edit_product_path(@product), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
   <%= link_to "Back to products", products_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
