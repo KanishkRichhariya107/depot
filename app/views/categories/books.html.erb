@@ -1,0 +1,3 @@
+<h1>Books in <%= @category.name %></h1>
+<%= render @products %>
+<p><%= "No books yet." if @products.empty? %></p>
