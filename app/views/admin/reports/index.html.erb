@@ -38,6 +38,9 @@
         <% end %>
       </tbody>
     </table>
+    <div class="mt-4">
+      <%= paginate @orders %>
+    </div>
   <% else %>
     <p >No orders in this range.</p>
   <% end %>

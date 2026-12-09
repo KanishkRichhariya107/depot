@@ -66,7 +66,7 @@ module Authentication
       if session_record.updated_at < INACTIVITY_TIMEOUT.ago
         session_record.destroy
         cookies.delete(:session_id)
-        flash[:alert] = "You were logged out after 5 minutes of inactivity."
+        flash[:alert] = "You were logged out after #{INACTIVITY_TIMEOUT} minutes of inactivity."
         return nil
       end
       session_record.touch if session_record.updated_at < TOUCH_EVERY.ago

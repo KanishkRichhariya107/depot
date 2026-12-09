@@ -1,17 +1,15 @@
 class Admin::ReportsController < ApplicationController
   before_action :require_admin
+  before_action :sanitize_date_params, only: :index
+
   def index
-    @from = parse_date(params[:from]) || 4.days.ago.to_date
-    @to = parse_date(params[:to]) || Date.current
-    @orders = Order.where(created_at: @from.beginning_of_day..@to.end_of_day).includes(line_items: :product).order(created_at: :desc)
+    @orders = Order.where(created_at: @from.beginning_of_day..@to.end_of_day).includes(line_items: :product).order(created_at: :desc).page(params[:page]).per(10)
   end
 
   private
 
-  def parse_date(date)
-    date.presence&.to_date
-  rescue Date::Error
-    falsh.now[:alert] = 'Invalid date'
-    nil
+  def sanitize_date_params
+    @from = params[:from].presence&.to_date || 4.days.ago.to_date
+    @to = params[:to].presence&.to_date || Date.current
   end
 end

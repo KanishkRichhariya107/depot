@@ -1,10 +1,9 @@
 class ApplicationController < ActionController::Base
   include Authentication
+  include PageHitCounter
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
-  @@hit = Hash.new(0)
   allow_browser versions: :modern
   before_action :set_i18n_locale_from_params
-  before_action :update_page_count, if: -> { request.get? && request.format.html? }
   around_action :measure_execution_time
 
   # Changes to the importmap will invalidate the etag for HTML responses
@@ -23,11 +22,6 @@ class ApplicationController < ActionController::Base
   end
 
   private
-
-  def update_page_count
-    @@hit[request.path] += 1
-    @page_hits = @@hit[request.path]
-  end
 
   def measure_execution_time
     start_time = Time.now()
