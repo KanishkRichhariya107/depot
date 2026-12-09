@@ -2,26 +2,34 @@
 require "test_helper"
 
 class ProductTest < ActiveSupport::TestCase
+  def new_product(filename = "lorem.jpg", content_type = "image/jpeg")
+    Product.new(
+      title: "My Book Title",
+      description: "Learn Ruby programming from the very basics",
+      price: 1,
+      permalink: "my-book-title",
+      category: categories(:electronics)
+    ).tap do |product|
+      product.image.attach(
+        io: File.open("test/fixtures/files/#{filename}"),
+        filename: filename,
+        content_type: content_type
+      )
+    end
+  end
+
   test "product attributes must not be empty" do
     product = Product.new
 
     assert product.invalid?
-    assert product.errors[:title].any?
+    assert_equal "abc", product.title
     assert product.errors[:description].any?
     assert product.errors[:price].any?
     assert product.errors[:image].any?
   end
 
   test "product price must be positive" do
-    product = Product.new(
-      title: "My Book Title",
-      description: "Learn Ruby"
-    )
-    product.image.attach(
-      io: File.open("db/images/ruby5.jpg"),
-      filename: "ruby5.jpg",
-      content_type: "image/jpeg"
-    )
+    product = new_product
     product.price = -1
     assert product.invalid?
     assert_equal [ "must be greater than or equal to 0.01" ], product.errors[:price]
@@ -30,20 +38,6 @@ class ProductTest < ActiveSupport::TestCase
     assert_equal [ "must be greater than or equal to 0.01" ], product.errors[:price]
     product.price = 1
     assert product.valid?
-  end
-
-  def new_product(filename, content_type)
-    Product.new(
-      title: "My Book Title",
-      description: "Learn Ruby",
-      price: 1
-    ).tap do |product|
-      product.image.attach(
-        io: File.open("test/fixtures/files/#{filename}"),
-        filename: filename,
-        content_type: content_type
-      )
-    end
   end
 
   test "image type" do
