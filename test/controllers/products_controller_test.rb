@@ -2,7 +2,7 @@ require "test_helper"
 
 class ProductsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @product = products(:one)
+    @product = products(:ruby)
     @title = "The Great Book #{rand(1000)}"
     login_as users(:one)
   end
@@ -19,7 +19,14 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create product" do
     assert_difference("Product.count") do
-      post products_url, params: { product: { description: @product.description, image: file_fixture_upload("lorem.jpg", "image/jpeg"), price: @product.price, title: @title } }
+      post products_url, params: { product: {
+        title: "New Unique Book Title",
+        description: "Five words or more in this description",
+        price: 10.0,
+        permalink: "new-unique-book",
+        category_id: categories(:electronics).id,
+        image: [ fixture_file_upload("lorem.jpg", "image/jpeg") ]
+      } }
     end
 
     assert_redirected_to product_url(Product.last)

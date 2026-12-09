@@ -6,3 +6,6 @@ one:
 two:
   name: MYString2
   parent: one
+
+electronics:
+  name: Electronics

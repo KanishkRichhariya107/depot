@@ -12,3 +12,8 @@ pragprog:
   name: image
   record: pragprog (Product)
   blob: blob_pragprog
+
+ruby_image:
+  name: image
+  record: ruby (Product)
+  blob: ruby_image_blob

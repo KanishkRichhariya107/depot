@@ -15,20 +15,22 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     get new_user_url
     assert_response :success
   end
-test "should create user" do
-  assert_difference("User.count", 1) do
-    post users_url, params: {
-      user: {
-        email_address: "new@example.com",
-        name: "New User",
-        password: "secret",
-        password_confirmation: "secret"
-      }
-    }
-  end
 
-  assert_redirected_to users_url
-end
+  test "should create user" do
+    assert_difference("User.count", 1) do
+      post users_url, params: {
+        user: {
+          email_address: "new@example.com",
+          name: "New User",
+          password: "secret",
+          password_confirmation: "secret",
+          address_attributes: { state: "Delhi", city: "New Delhi", country: "India", pincode: "110001" }
+        }
+      }
+    end
+
+    assert_redirected_to users_url
+  end
 
   test "should show user" do
     get user_url(@user)
