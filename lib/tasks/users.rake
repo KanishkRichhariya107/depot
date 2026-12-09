@@ -1,5 +1,5 @@
 namespace :users do
-  task :make_admin, [:email] => :environment do |task, args|
+  task :make_admin, [ :email ] => :environment do |task, args|
     email = args[:email]
     abort "email argument not given " if email.blank?
     user = User.find_by(email_address: email)

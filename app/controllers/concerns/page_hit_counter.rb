@@ -9,5 +9,5 @@ module PageHitCounter
     def update_page_count
       HITS[request.path] += 1
       @page_hits = HITS[request.path]
-    end  
+    end
 end

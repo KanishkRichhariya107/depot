@@ -25,7 +25,7 @@ class ApplicationController < ActionController::Base
 
   def measure_execution_time
     start_time = Time.now()
-    end_time = Time.now() 
+    end_time = Time.now()
     yield
     end_time = Time.now()
   ensure
