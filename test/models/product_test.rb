@@ -2,7 +2,6 @@
 require "test_helper"
 
 class ProductTest < ActiveSupport::TestCase
-
   def new_product(filename = "lorem.jpg", content_type = "image/jpeg")
     Product.new(
       title: "My Book Title",
