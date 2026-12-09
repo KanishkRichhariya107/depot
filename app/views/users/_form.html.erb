@@ -47,6 +47,11 @@
       class: "input-field" %>
   </div>
 
+  <div class="my-5">
+    <%= form.label :language, 'language:' %>
+    <%= form.select :language, User.languages.keys.map { |l| [l.humanize, l] } %>
+  </div>
+
   <fieldset>
     <legend>Address</legend>
     <%= form.fields_for :address do |address_form|%>

@@ -1,8 +1,9 @@
-Dear <%= @order.name %>
+Thanks for your order, <%= @order.name %>!
+Order #<%= @order.id %> (<%= @order.pay_type.humanize %>)
 
-Thank you for your recent order from The Pragmatic Store.
-You ordered the following items:
+<% @line_items.each do |item| %>
+<%= item.product.title %> x <%= item.quantity %> = <%= number_to_currency(item.total_price) %>
+<% end %>
 
-<%= render @order.line_items -%>
-
-We'll send you a separate e-mail when your order ships.
+Total: <%= number_to_currency(@line_items.sum { |i| i.total_price }) %>
+Product images are attached to this email.

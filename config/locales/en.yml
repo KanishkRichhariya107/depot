@@ -76,5 +76,10 @@ en:
       expiration_date: "Expiration date"
     po:
       po_number: "Po number"
+  order_mailer:
+    received:
+      subject: "Pragmatic Store Order Confirmation"
+      thanks: "Thanks for your order, %{name}!"
+      total: "Total"
   
     

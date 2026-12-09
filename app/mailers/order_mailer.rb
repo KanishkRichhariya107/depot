@@ -6,7 +6,23 @@ class OrderMailer < ApplicationMailer
   #
   def received(order)
     @order = order
-    mail to: order.email, subject: "Pragmatic Store Order Confirmation"
+    @line_items = @order.line_items.includes(product: {image_attachments: :blob})
+    @inline_keys = {}
+    @line_items.each do |item|
+      first, *rest = item.product.image.to_a
+      next unless first
+
+      key = "product-#{item.product_id}-#{first.filename}"
+      attachments.inline[key] = { mime_type: first.content_type, content: first.download }
+      @inline_keys[item.id] = key
+      rest.each do |img|
+        attachments["product-#{item.product_id}-#{img.filename}"] = { mime_type: img.content_type, content: img.download }
+      end
+    end
+    locale = order.user ? User.languages[order.user.language] : I18n.default_locale
+    I18n.with_locale(locale) do
+      mail to: order.email
+    end
   end
 
   # Subject can be set in your I18n file at config/locales/en.yml

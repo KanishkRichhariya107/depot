@@ -1,0 +1,16 @@
+# config/locales/hi.yml  (new file)
+hi:
+  order_mailer:
+    received:
+      subject: "प्रैगमैटिक स्टोर ऑर्डर की पुष्टि"
+      thanks: "आपके ऑर्डर के लिए धन्यवाद, %{name}!"
+      total: "कुल"
+      images_attached: "अन्य उत्पाद चित्र संलग्न हैं।"
+  number:
+    currency:
+      format:
+        unit: "₹"
+        format: "%u%n"
+        separator: "."
+        delimiter: ","
+        precision: 2
