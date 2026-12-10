@@ -25,7 +25,7 @@ Rails.application.routes.draw do
       resources :reports, only: :index
       resources :categories, only: :index
     end
-    get "categories/:id/books", to: "categories#books", constraints: { id:/\d+/ }, as: :category_books
+    get "categories/:id/books", to: "categories#books", constraints: { id: /\d+/ }, as: :category_books
     get "categories/:id/books", to: redirect("/", status: 302)
     # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

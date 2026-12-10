@@ -4,8 +4,8 @@ class CategoriesController < ApplicationController
   end
 
   def books
-    @category = Category.find( params[:id])
-    ids = [@category.id] + @category.sub_categories.ids
+    @category = Category.find(params[:id])
+    ids = [ @category.id ] + @category.sub_categories.ids
     @products = Product.where(category_id: ids).includes(:category).with_attached_image.order(:title)
   end
 end

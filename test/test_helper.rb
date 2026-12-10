@@ -3,6 +3,7 @@ require_relative "../config/environment"
 require "rails/test_help"
 require_relative "test_helpers/session_test_helper"
 
+Rails.application.routes.default_url_options[:locale] = I18n.default_locale
 module ActiveSupport
   class TestCase
     # Run tests in parallel with specified workers
