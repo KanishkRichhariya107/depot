@@ -1,0 +1,47 @@
+<div class="w-full">
+  <h1 >Orders from <%= @from %> to <%= @to %></h1>
+
+  <%= form_with url: admin_reports_path, method: :get, class: "flex flex-wrap items-end gap-4 mb-6" do |f| %>
+    <div>
+      <%= f.label :from, "From", class: "block text-sm font-medium mb-1" %>
+      <%= f.date_field :from, value: @from, class: "rounded-md border border-gray-400 px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :to, "To", class: "block text-sm font-medium mb-1" %>
+      <%= f.date_field :to, value: @to, max: Date.current, class: "rounded-md border border-gray-400 px-3 py-2" %>
+    </div>
+    <%= f.submit "Filter", name: nil, class: "rounded-md px-4 py-2 "%>
+  <% end %>
+
+  <p class="mb-2 text-gray-600"><%= pluralize(@orders.size, "order") %></p>
+
+  <% if @orders.any? %>
+    <table >
+      <thead>
+        <tr>
+          <th class="py-2 px-3">id</th>
+          <th class="py-2 px-3">Name</th>
+          <th class="py-2 px-3">Placed at</th>
+          <th class="py-2 px-3">Items</th>
+          <th class="py-2 px-3">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td class="py-2 px-3"><%= order.id %></td>
+            <td class="py-2 px-3"><%= order.name %></td>
+            <td class="py-2 px-3"><%= order.created_at %></td>
+            <td class="py-2 px-3"><%= order.line_items.sum(&:quantity) %></td>
+            <td class="py-2 px-3"><%= number_to_currency order.line_items.sum(&:total_price) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <div class="mt-4">
+      <%= paginate @orders %>
+    </div>
+  <% else %>
+    <p >No orders in this range.</p>
+  <% end %>
+</div>

@@ -68,5 +68,6 @@
         <%= content_for(:myorders_content) ? yield(:myorders_content) : yield %>
       </main>
     </section>
+    <%= render "layouts/footer", page_hits: @page_hits %>
   </body>
 </html>

@@ -1,0 +1,6 @@
+<footer class="mt-8 py-4 border-t text-sm text-center">
+  <% if page_hits %>
+    <p>This page has been viewed <%= pluralize(page_hits, "time") %></p>
+  <% end %>
+  <p>Your IP address is <%= request.remote_ip %></p>
+</footer>

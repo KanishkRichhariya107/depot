@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  enum :role, { user: 0, admin: 1 }, validate: true
   validates :name, presence: true, uniqueness: true
   validates :email_address, presence: true, uniqueness: true, format: { with: /\A[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\z/ }
   has_secure_password

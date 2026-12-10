@@ -1,0 +1,26 @@
+<div class="w-full">
+  <% if @categories.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th class="py-2 px-3">id</th>
+          <th class="py-2 px-3">Name</th>
+          <th class="py-2 px-3">created at</th>
+          <th class="py-2 px-3 ">Parent</th>
+          <th class="py-2 px-3 ">Total Products</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @categories.each do |category| %>
+          <tr>
+            <td class="py-2 px-3"><%= category.id %></td>
+            <td class="py-2 px-3"><%= category.name %></td>
+            <td class="py-2 px-3"><%= category.created_at %></td>
+            <td class="py-2 px-3"><%= category.parent&.name || '-' %></td>
+            <td class="py-2 px-3 "><%= "#{category.products_count} (#{category.sub_categories.sum(&:products_count)} from subcategories)"%></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <%end%>
+</div>
