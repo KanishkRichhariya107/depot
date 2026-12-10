@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  scope "(:locale)", locale: /en|es/ do
+  scope "(:locale)", locale: /en|es|hi/ do
     root "store#index", as: "store_index", via: :all
   end
   constraints(NotFirefox) do
@@ -16,7 +16,7 @@ Rails.application.routes.draw do
     resources :support_requests, only: %i[ index update ]
     resources :categories, only: %i[index]
     # locale is route parameter and paranthesis makes it optional
-    scope "(:locale)", locale: /en|es/ do
+    scope "(:locale)", locale: /en|es|hi/ do
       resources :line_items, only: [ :create ]
       resources :orders, only: [ :new, :create ]
       resources :carts

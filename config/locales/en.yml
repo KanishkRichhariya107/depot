@@ -81,5 +81,11 @@ en:
       subject: "Pragmatic Store Order Confirmation"
       thanks: "Thanks for your order, %{name}!"
       total: "Total"
+    summary:
+      subject: "Your Depot order summary"
+      greeting: "Hi %{name}, here are all your orders"
+      order_heading: "Order #%{id} (%{date})"
+      order_total: "Order total"
+      total_amount: "Grand total: %{amount}"  
   
     

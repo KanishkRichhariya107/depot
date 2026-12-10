@@ -25,6 +25,15 @@ class OrderMailer < ApplicationMailer
     end
   end
 
+  def summary(user)
+    @user = user
+    @orders = @user.orders.includes(line_items: :product).order(created_at: :desc)
+    @total_amount = @orders.sum { |order| order.line_items.sum(&:total_price) }
+    I18n.with_locale(User.languages[@user.language]) do
+      mail to: @user.email_address
+    end
+  end
+
   # Subject can be set in your I18n file at config/locales/en.yml
   # with the following lookup:
   #

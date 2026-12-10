@@ -9,4 +9,9 @@ class OrderMailerPreview < ActionMailer::Preview
   def shipped
     OrderMailer.shipped
   end
+
+  def summary
+    user = User.where(id: Order.select(:user_id)).first
+    OrderMailer.summary(user)
+  end
 end

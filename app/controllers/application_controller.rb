@@ -3,7 +3,8 @@ class ApplicationController < ActionController::Base
   include PageHitCounter
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
-  before_action :set_i18n_locale_from_params
+  around_action :switch_locale 
+  before_action :update_page_count, if: -> { request.get? && request.format.html? }
   around_action :measure_execution_time
 
   # Changes to the importmap will invalidate the etag for HTML responses
@@ -35,5 +36,22 @@ class ApplicationController < ActionController::Base
   ensure
     duration = end_time - start_time
     response.header["x-responded-in"] = duration.round(2).to_s
+  end
+
+  def switch_locale(&action)
+    I18n.with_locale(chosen_locale, &action)
+  end
+
+  def chosen_locale
+    user_locale || locale_from_params || I18n.default_locale
+  end
+
+  def user_locale
+    user = resume_session&.user
+    User.languages[user.language] if user
+  end
+
+  def locale_from_params
+    params[:locale].presence_in(I18n.available_locales.map(&:to_s))
   end
 end

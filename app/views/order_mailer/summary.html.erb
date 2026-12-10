@@ -1,0 +1,22 @@
+<h2><%= t(".greeting", name: @user.name) %></h2>
+
+<% @orders.each do |order| %>
+  <h3><%= t(".order_heading", id: order.id, date: order.created_at.strftime("%d %b %Y")) %></h3>
+  <table style="border-collapse: collapse; width: 100%;">
+    <% order.line_items.each do |item| %>
+      <tr>
+        <td style="padding: 4px;"><%= item.quantity %> &times;</td>
+        <td style="padding: 4px;"><%= item.product.title %></td>
+        <td style="padding: 4px; text-align: right;"><%= number_to_currency(item.total_price) %></td>
+      </tr>
+    <% end %>
+    <tr>
+      <td colspan="2" style="padding: 4px;"><%= t(".order_total") %></td>
+      <td style="padding: 4px; text-align: right;">
+        <%= number_to_currency(order.line_items.sum(&:total_price)) %>
+      </td>
+    </tr>
+  </table>
+<% end %>
+
+<p><strong><%= t(".total_amount", amount: number_to_currency(@total_amount)) %></strong></p>
