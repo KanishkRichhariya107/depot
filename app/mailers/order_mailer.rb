@@ -6,7 +6,7 @@ class OrderMailer < ApplicationMailer
   #
   def received(order)
     @order = order
-    @line_items = @order.line_items.includes(product: {image_attachments: :blob})
+    @line_items = @order.line_items.includes(product: { image_attachments: :blob })
     @inline_keys = {}
     @line_items.each do |item|
       first, *rest = item.product.image.to_a

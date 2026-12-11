@@ -7,7 +7,7 @@ class OrderMailerTest < ActionMailer::TestCase
     assert_equal "Pragmatic Store Order Confirmation", mail.subject
     assert_equal [ "dave@example.org" ], mail.to
     assert_equal [ "from@example.com" ], mail.from
-    assert_match /1 x The Pragmatic Programmer/, mail.body.encoded
+    assert_match /The Pragmatic Programmer x 1/, mail.body.encoded
   end
 
   test "shipped" do

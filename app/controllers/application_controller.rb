@@ -3,7 +3,7 @@ class ApplicationController < ActionController::Base
   include PageHitCounter
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
-  around_action :switch_locale 
+  around_action :switch_locale
   before_action :update_page_count, if: -> { request.get? && request.format.html? }
   around_action :measure_execution_time
 
