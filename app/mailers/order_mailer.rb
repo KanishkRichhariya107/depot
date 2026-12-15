@@ -19,7 +19,7 @@ class OrderMailer < ApplicationMailer
         attachments["product-#{item.product_id}-#{img.filename}"] = { mime_type: img.content_type, content: img.download }
       end
     end
-    locale = order.user ? User.languages[order.user.language] : I18n.default_locale
+    locale = order.user ? order.user.locale : I18n.default_locale
     I18n.with_locale(locale) do
       mail to: order.email
     end
@@ -29,7 +29,7 @@ class OrderMailer < ApplicationMailer
     @user = user
     @orders = @user.orders.includes(line_items: :product).order(created_at: :desc)
     @total_amount = @orders.sum { |order| order.line_items.sum(&:total_price) }
-    I18n.with_locale(User.languages[@user.language]) do
+    I18n.with_locale(@user.locale) do
       mail to: @user.email_address
     end
   end

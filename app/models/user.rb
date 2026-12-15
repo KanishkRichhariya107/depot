@@ -1,6 +1,7 @@
 class User < ApplicationRecord
+  LOCALES = { "english" => :en, "hindi" => :hi }.freeze
   enum :role, { user: 0, admin: 1 }, validate: true
-  enum :language, { english: "en", hindi: "hi" }, validate: true
+  enum :language, { english: 0, hindi: 1 }, validate: true
   validates :name, presence: true, uniqueness: true
   validates :email_address, presence: true, uniqueness: true, format: { with: /\A[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\z/ }
   has_secure_password
@@ -18,6 +19,10 @@ class User < ApplicationRecord
   before_update :prevent_admin_updation
 
   class Error < StandardError
+  end
+
+  def locale
+    LOCALES.fetch(language, I18n.default_locale)
   end
 
   private
