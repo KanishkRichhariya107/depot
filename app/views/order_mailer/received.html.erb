@@ -1,5 +1,21 @@
-<h1>Order#received</h1>
+<h2><%=t(".thanks", name: @order.name) %></h2>
 
-<p>
-  <%= @greeting %>, find me in app/views/order_mailer/received.html.erb
-</p>
+<table>
+  <% @line_items.each do |item| %>
+    <tr>
+      <td>
+        <% if (key = @inline_keys[item.id]) %>
+          <%= image_tag attachments[key].url, width: 50 %>
+        <% end %>
+      </td>
+      <td style="text-align:right;"><%= item.quantity %></td>
+      <td>&times;</td>
+      <td style="padding-right:8px;"><%= item.product.title %></td>
+      <td style="text-align:right; font-weight:bold;"><%= number_to_currency(item.total_price) %></td>
+    </tr>
+  <% end %>
+  <tr>
+    <td colspan="4" style="text-align:right;"><%=t(".total")%></td>
+    <td style="text-align:right; font-weight:bold;"><%= number_to_currency(@line_items.sum(&:total_price)) %></td>
+  </tr>
+</table>

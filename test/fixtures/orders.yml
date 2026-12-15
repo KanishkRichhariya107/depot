@@ -4,13 +4,13 @@ one:
   name: MyString
   address: MyString
   email: dave@example.org
-  pay_type: MyString
+  pay_type: Check
 
 two:
   name: MyString
   address: MyString
   email: MyString
-  pay_type: MyString
+  pay_type: Check
 
 another_one:
   name: Dave Thomas
