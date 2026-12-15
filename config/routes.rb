@@ -20,6 +20,9 @@ Rails.application.routes.draw do
       resources :line_items, only: [ :create ]
       resources :orders, only: [ :new, :create ]
       resources :carts
+      resources :products, path: "books", only: [] do
+        resource :rating, only: :create
+      end
     end
     namespace :admin do
       resources :reports, only: :index
