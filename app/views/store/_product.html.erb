@@ -6,7 +6,8 @@
     <div>
       <h2 class="font-bold text-lg mb-3">
         <%= product.title %>
-      </h2
+      </h2>
+      <%= render "ratings/rating", product: product, average: local_assigns[:average], user_value: local_assigns[:user_value] %>
       <p>
         <%= sanitize(product.description) %>
       </p>

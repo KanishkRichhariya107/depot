@@ -1,0 +1,16 @@
+<span id="<%= dom_id(product, :rating) %>">
+  <%= average ? t("ratings.average", average: number_with_precision(average, precision: 1)) : t("ratings.none") %>
+
+  <% if authenticated? %>
+    <%= form_with url: product_rating_path(product), scope: :rating, data: { turbo_frame: "_top" } do |f| %>
+      <%= f.select :value, Rating::VALUES, { selected: user_value&.to_f, prompt: t("ratings.choose") } %>
+      <%= f.submit t("ratings.rate") %>
+    <% end %>
+  <% else %>
+    <%= link_to t("ratings.login"), new_session_path, data: { turbo_frame: "_top" } %>
+  <% end %>
+
+  <% if rating&.errors&.any? %>
+    <span style="color: red"><%= rating.errors.full_messages.to_sentence %></span>
+  <% end %>
+</span>
