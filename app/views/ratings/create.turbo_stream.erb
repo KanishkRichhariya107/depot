@@ -1,0 +1,7 @@
+<%= turbo_stream.replace dom_id(@product, :rating) do %>
+  <%= render "ratings/rating", product: @product, average: @product.ratings.average(:value), user_value: @rating.value_in_database, rating: @rating %>
+<% end %>
+
+<%= turbo_stream.replace "notice" do %>
+  <%= render "store/notice" %>
+<% end %>

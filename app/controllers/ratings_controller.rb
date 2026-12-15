@@ -1,4 +1,3 @@
-# app/controllers/ratings_controller.rb
 class RatingsController < ApplicationController
   before_action :set_product
 
@@ -10,7 +9,7 @@ class RatingsController < ApplicationController
       flash.now[:notice] = t(".success", title: @product.title)
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to store_index_path, notice: t(".success", title: @product.title) }
+        format.html { redirect_to store_index_path, notice: "success", title: @product.title }
       end
     else
       respond_to do |format|

@@ -5,12 +5,9 @@
   </h1>
   <%= turbo_stream_from 'products' %>
   <ul>
-    <% cache @products do%>
-      <% @products.each do |product| %>
-        <%cache product do%>
-          <%= render partial: 'product', object: product %>
-        <%end%>
-      <% end %>
-    <%end%>
+    <% @products.each do |product| %>
+      <%= render partial: "product", object: product,
+                locals: { average: @averages[product.id], user_value: @my_ratings[product.id] } %>
+    <% end %>
   </ul>
 </div>
